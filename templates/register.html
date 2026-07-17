@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Create account — FreelanceIQ{% endblock %}
+
+{% block content %}
+<div class="panel auth-form">
+  <h2 class="panel-title">Create your account</h2>
+  <p class="panel-subtitle">Save calculations and track your rate over time.</p>
+
+  <form method="POST">
+    <div class="field">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" required />
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required />
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" minlength="6" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Create account</button>
+  </form>
+
+  <div class="auth-switch">
+    Already have an account? <a href="{{ url_for('login') }}">Log in</a>
+  </div>
+</div>
+{% endblock %}

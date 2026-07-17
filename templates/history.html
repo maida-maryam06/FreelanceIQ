@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}History — FreelanceIQ{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <h2 class="panel-title">Your calculation history</h2>
+  <p class="panel-subtitle">Every rate you've calculated, saved to your account.</p>
+
+  {% if calculations %}
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Skill</th>
+        <th>Experience</th>
+        <th class="mono">Rate (PKR/hr)</th>
+        <th class="mono">Rate (USD/hr)</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in calculations %}
+      <tr>
+        <td>{{ c.created_at.strftime("%d %b %Y") }}</td>
+        <td>{{ c.skill_category }}</td>
+        <td>{{ c.experience_level }}</td>
+        <td class="mono">₨{{ "{:,.0f}".format(c.hourly_rate_pkr) }}</td>
+        <td class="mono">${{ "%.2f"|format(c.hourly_rate_usd) }}</td>
+        <td>
+          <form method="POST" action="{{ url_for('delete_calculation', calc_id=c.id) }}" onsubmit="return confirm('Delete this calculation?');">
+            <button type="submit" class="delete-btn">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <p>No calculations yet.</p>
+    <a href="{{ url_for('calculator') }}">Run your first calculation →</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

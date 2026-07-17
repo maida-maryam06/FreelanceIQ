@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Market rates — FreelanceIQ{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <h2 class="panel-title">Pakistani freelance market rates</h2>
+  <p class="panel-subtitle">Reference hourly rate ranges (PKR) by skill and experience level.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Skill category</th>
+        {% for level in experience_levels %}
+          <th class="mono">{{ level }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for skill in skill_categories %}
+      <tr>
+        <td>{{ skill }}</td>
+        {% for level in experience_levels %}
+          {% set band = market_rates[skill][level] %}
+          <td class="mono">₨{{ band[0] }}–₨{{ band[1] }}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p style="margin-top: 28px; color: var(--text-dim); font-size: 0.88rem;">
+    Ranges are rough benchmarks compiled from publicly reported averages for the Pakistani
+    freelance market — use them as a sanity check, not a hard rule.
+  </p>
+
+  {% if not current_user.is_authenticated %}
+  <a href="{{ url_for('register') }}" class="btn btn-primary" style="margin-top: 16px;">Calculate your own rate →</a>
+  {% endif %}
+</div>
+{% endblock %}

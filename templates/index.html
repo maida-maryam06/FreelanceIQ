@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}FreelanceIQ Pakistan — Freelance Rate Calculator{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-eyebrow">Live PKR/USD exchange rate</div>
+  <h1>Know what your<br /><em>hour is actually worth.</em></h1>
+  <p class="lede">
+    FreelanceIQ calculates a fair hourly and project rate for Pakistani freelancers —
+    based on your income goals, expenses, and working hours — then checks it against
+    real market ranges by skill and experience.
+  </p>
+
+  <div class="rate-ticker">
+    <span>1 USD =</span>
+    <span class="value" id="ticker-rate">…</span>
+    <span>PKR</span>
+  </div>
+
+  <div class="hero-actions">
+    {% if current_user.is_authenticated %}
+      <a href="{{ url_for('calculator') }}" class="btn btn-primary">Open calculator</a>
+    {% else %}
+      <a href="{{ url_for('register') }}" class="btn btn-primary">Calculate your rate</a>
+      <a href="{{ url_for('compare') }}" class="btn btn-ghost">Browse market rates</a>
+    {% endif %}
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="num">01</div>
+      <h3>Rate calculator</h3>
+      <p>Enter your income target, expenses, and hours — get an hourly and project rate in PKR and USD.</p>
+    </div>
+    <div class="feature-card">
+      <div class="num">02</div>
+      <h3>Live currency conversion</h3>
+      <p>Rates convert using a live PKR/USD exchange rate, refreshed hourly from a public exchange rate API.</p>
+    </div>
+    <div class="feature-card">
+      <div class="num">03</div>
+      <h3>Market benchmarking</h3>
+      <p>See how your rate compares against typical Pakistani freelance market ranges for your skill and experience.</p>
+    </div>
+    <div class="feature-card">
+      <div class="num">04</div>
+      <h3>Saved history</h3>
+      <p>Every calculation is saved to your account so you can track how your rate changes over time.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  fetch("{{ url_for('api_exchange_rate') }}")
+    .then(r => r.json())
+    .then(data => {
+      document.getElementById("ticker-rate").textContent = data.usd_to_pkr.toFixed(2);
+    })
+    .catch(() => {
+      document.getElementById("ticker-rate").textContent = "—";
+    });
+</script>
+{% endblock %}

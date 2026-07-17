@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Log in — FreelanceIQ{% endblock %}
+
+{% block content %}
+<div class="panel auth-form">
+  <h2 class="panel-title">Welcome back</h2>
+  <p class="panel-subtitle">Log in to access your calculator and history.</p>
+
+  <form method="POST">
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required />
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Log in</button>
+  </form>
+
+  <div class="auth-switch">
+    Don't have an account? <a href="{{ url_for('register') }}">Sign up</a>
+  </div>
+</div>
+{% endblock %}

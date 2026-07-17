@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Calculator — FreelanceIQ{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <h2 class="panel-title">Rate calculator</h2>
+  <p class="panel-subtitle">Fill in your goals and costs — we'll work out what to charge.</p>
+
+  <form method="POST" class="form-grid">
+    <div class="field">
+      <label for="skill_category">Skill category</label>
+      <select id="skill_category" name="skill_category" required>
+        {% for cat in skill_categories %}
+          <option value="{{ cat }}">{{ cat }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="experience_level">Experience level</label>
+      <select id="experience_level" name="experience_level" required>
+        {% for level in experience_levels %}
+          <option value="{{ level }}">{{ level }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="monthly_income_target">Target monthly income (PKR)</label>
+      <input type="number" id="monthly_income_target" name="monthly_income_target" min="0" step="1000" placeholder="e.g. 150000" required />
+    </div>
+
+    <div class="field">
+      <label for="monthly_expenses">Monthly business expenses (PKR)</label>
+      <input type="number" id="monthly_expenses" name="monthly_expenses" min="0" step="500" placeholder="e.g. 15000" required />
+    </div>
+
+    <div class="field">
+      <label for="hours_per_week">Billable hours per week</label>
+      <input type="number" id="hours_per_week" name="hours_per_week" min="1" max="80" step="1" placeholder="e.g. 25" required />
+    </div>
+
+    <div class="field">
+      <label for="weeks_per_year">Billable weeks per year</label>
+      <input type="number" id="weeks_per_year" name="weeks_per_year" min="1" max="52" step="1" placeholder="e.g. 46" required />
+    </div>
+
+    <div class="field full">
+      <button type="submit" class="btn btn-primary">Calculate my rate</button>
+    </div>
+  </form>
+</div>
+
+{% if result %}
+<div class="panel result-panel">
+  <div class="result-headline">
+    <span class="result-figure">₨{{ "{:,.0f}".format(result.hourly_rate_pkr) }}</span>
+    <span class="result-unit">/ hour</span>
+  </div>
+  <div class="result-sub">≈ ${{ result.hourly_rate_usd }} USD/hr · project rate (40hr): ₨{{ "{:,.0f}".format(result.project_rate_pkr) }}</div>
+
+  {% if comparison and comparison.status != "unknown" %}
+    {% if comparison.status == "within_market" %}
+      <span class="badge badge-good">✓ Within market range (₨{{ comparison.low }}–₨{{ comparison.high }}/hr)</span>
+    {% elif comparison.status == "below_market" %}
+      <span class="badge badge-warn">Below market range (₨{{ comparison.low }}–₨{{ comparison.high }}/hr) — you may be underpricing</span>
+    {% else %}
+      <span class="badge badge-good">Above market range (₨{{ comparison.low }}–₨{{ comparison.high }}/hr)</span>
+    {% endif %}
+  {% endif %}
+
+  <div class="result-meta-grid">
+    <div class="result-meta-item">
+      <div class="label">Skill</div>
+      <div class="val">{{ result.skill_category }}</div>
+    </div>
+    <div class="result-meta-item">
+      <div class="label">Experience</div>
+      <div class="val">{{ result.experience_level }}</div>
+    </div>
+    <div class="result-meta-item">
+      <div class="label">Exchange rate used</div>
+      <div class="val">{{ result.exchange_rate_used }} PKR/USD {% if not result.exchange_rate_live %}(cached){% endif %}</div>
+    </div>
+    <div class="result-meta-item">
+      <div class="label">Annual billable hours</div>
+      <div class="val">{{ (result.working_hours_per_week * result.billable_weeks_per_year) | int }} hrs</div>
+    </div>
+  </div>
+
+  <p style="margin-top: 24px;"><a href="{{ url_for('history') }}" class="btn btn-ghost">View saved history →</a></p>
+</div>
+{% endif %}
+{% endblock %}
