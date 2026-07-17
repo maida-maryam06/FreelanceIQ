@@ -5,3 +5,4 @@ Flask-Bcrypt
 python-dotenv
 requests
 psycopg2-binary
+gunicorn
